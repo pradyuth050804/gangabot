@@ -1,0 +1,480 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chacha Chaudhary - Ganga Guardian Chatbot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                    ganga: {
+                        blue: "#2563eb",
+                        green: "#16a34a",
+                        light: "#7dd3fc",
+                        mint: "#86efac"
+                    }
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --background: hsl(48 100% 98%);
+            --foreground: hsl(222 84% 10%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222 84% 10%);
+            --primary: hsl(217 91% 60%);
+            --primary-foreground: hsl(0 0% 98%);
+            --secondary: hsl(24 95% 53%);
+            --secondary-foreground: hsl(0 0% 98%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215 13% 37%);
+            --accent: hsl(142 76% 36%);
+            --accent-foreground: hsl(0 0% 98%);
+            --border: hsl(214 32% 91%);
+            --input: hsl(214 32% 91%);
+            --ring: hsl(217 91% 60%);
+            --radius: 12px;
+        }
+
+        .chat-bubble-user {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+        }
+
+        .chat-bubble-bot {
+            background: linear-gradient(135deg, var(--accent), #22c55e);
+            color: white;
+            border-radius: 18px 18px 18px 4px;
+        }
+
+        .typing-indicator {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .avatar-bounce {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+            40%, 43% { transform: translateY(-15px); }
+            70% { transform: translateY(-8px); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .river-wave {
+            background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.3), transparent);
+            animation: wave 3s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen font-sans">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="min-h-screen flex">
+        <!-- Sidebar -->
+        <!-- @COMPONENT: EducationalSidebar -->
+        <div class="hidden lg:flex lg:w-80 bg-card border-r border-border flex-col">
+            <!-- Header -->
+            <div class="p-6 border-b border-border">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-ganga-blue to-ganga-green rounded-full flex items-center justify-center">
+                        <i class="fas fa-water text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold gradient-text">Namami Gange</h1>
+                        <p class="text-sm text-muted-foreground">गंगा संरक्षण मिशन</p>
+                    </div>
+                </div>
+                <div class="river-wave h-1 w-full rounded-full"></div>
+            </div>
+
+            <!-- Educational Resources -->
+            <div class="flex-1 p-6 overflow-y-auto">
+                <h2 class="text-lg font-semibold mb-4 text-foreground">Learn About Ganga</h2>
+                
+                <!-- Educational Cards -->
+                <!-- @MAP: educationalTopics.map(topic => ( -->
+                <div class="space-y-4">
+                    <div class="p-4 bg-gradient-to-r from-blue-50 to-green-50 rounded-lg border border-blue-200 cursor-pointer hover:shadow-md transition-shadow" data-mock="true">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fas fa-water text-ganga-blue"></i>
+                            <h3 class="font-medium text-foreground">River Pollution</h3>
+                        </div>
+                        <p class="text-sm text-muted-foreground">Learn about water pollution and its effects on aquatic life</p>
+                    </div>
+
+                    <div class="p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border border-green-200 cursor-pointer hover:shadow-md transition-shadow" data-mock="true">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fas fa-recycle text-ganga-green"></i>
+                            <h3 class="font-medium text-foreground">Waste Management</h3>
+                        </div>
+                        <p class="text-sm text-muted-foreground">Discover how to reduce, reuse, and recycle for cleaner rivers</p>
+                    </div>
+
+                    <div class="p-4 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200 cursor-pointer hover:shadow-md transition-shadow" data-mock="true">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fas fa-seedling text-secondary"></i>
+                            <h3 class="font-medium text-foreground">Conservation</h3>
+                        </div>
+                        <p class="text-sm text-muted-foreground">Explore ways to protect and preserve our water resources</p>
+                    </div>
+
+                    <div class="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200 cursor-pointer hover:shadow-md transition-shadow" data-mock="true">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <i class="fas fa-fish text-purple-600"></i>
+                            <h3 class="font-medium text-foreground">Aquatic Life</h3>
+                        </div>
+                        <p class="text-sm text-muted-foreground">Meet the amazing creatures that call our rivers home</p>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+
+                <!-- Quick Stats -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold mb-4 text-foreground">Ganga Facts</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-muted rounded-lg" data-mock="true">
+                            <span class="text-sm font-medium">Length</span>
+                            <span class="text-sm text-ganga-blue font-bold">2,525 km</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-muted rounded-lg" data-mock="true">
+                            <span class="text-sm font-medium">States Covered</span>
+                            <span class="text-sm text-ganga-green font-bold">11 States</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-muted rounded-lg" data-mock="true">
+                            <span class="text-sm font-medium">Population Served</span>
+                            <span class="text-sm text-secondary font-bold">400 Million</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: EducationalSidebar -->
+
+        <!-- Main Chat Area -->
+        <!-- @COMPONENT: ChatInterface -->
+        <div class="flex-1 flex flex-col">
+            <!-- Chat Header -->
+            <header class="bg-card border-b border-border p-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <!-- Chacha Chaudhary Avatar -->
+                        <!-- Traditional Indian elderly man with white mustache and turban -->
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=80&h=80" 
+                             alt="Chacha Chaudhary - Wise Indian elderly man with traditional attire" 
+                             class="w-12 h-12 rounded-full avatar-bounce border-2 border-ganga-blue" 
+                             data-mock-image="true" />
+                        <div>
+                            <h1 class="text-xl font-bold gradient-text">चाचा चौधरी</h1>
+                            <p class="text-sm text-muted-foreground flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                                Ganga Guardian - Ready to help!
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Header Actions -->
+                    <div class="flex items-center space-x-2">
+                        <button class="lg:hidden p-2 text-muted-foreground hover:text-foreground" data-event="click:toggleSidebar">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <button class="p-2 text-muted-foreground hover:text-foreground" data-event="click:clearChat">
+                            <i class="fas fa-refresh"></i>
+                        </button>
+                        <button class="p-2 text-muted-foreground hover:text-foreground" data-event="click:showSettings">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <!-- @STATE: messages:Array = [] -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4" data-implementation="Chat messages container with auto-scroll">
+                <!-- Welcome Message -->
+                <div class="flex items-start space-x-3">
+                    <!-- Smiling Indian elderly man representing Chacha Chaudhary -->
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" 
+                         alt="Chacha Chaudhary avatar - wise elderly Indian man" 
+                         class="w-10 h-10 rounded-full border-2 border-ganga-green flex-shrink-0" 
+                         data-mock-image="true" />
+                    <div class="chat-bubble-bot p-4 max-w-md">
+                        <p class="text-sm font-medium mb-2">नमस्ते! मैं चाचा चौधरी हूँ!</p>
+                        <p class="text-sm">Hello there! I'm Chacha Chaudhary, your Ganga Guardian. I'm here to teach you about keeping our beloved rivers clean and healthy. What would you like to learn about today? 🌊</p>
+                    </div>
+                </div>
+
+                <!-- Sample User Message -->
+                <div class="flex items-start space-x-3 justify-end" data-mock="true">
+                    <div class="chat-bubble-user p-4 max-w-md">
+                        <p class="text-sm">Hello Chacha! Can you tell me why the Ganga river is important?</p>
+                    </div>
+                    <div class="w-10 h-10 bg-gradient-to-r from-ganga-blue to-purple-500 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- Sample Bot Response -->
+                <div class="flex items-start space-x-3" data-mock="true">
+                    <!-- Wise Indian elderly man with traditional knowledge -->
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" 
+                         alt="Chacha Chaudhary explaining - elderly Indian man with wisdom" 
+                         class="w-10 h-10 rounded-full border-2 border-ganga-green flex-shrink-0" 
+                         data-mock-image="true" />
+                    <div class="chat-bubble-bot p-4 max-w-md">
+                        <p class="text-sm">Excellent question! 🙏 The Ganga is our mother river - गंगा माता। She provides water for drinking, farming, and daily life to over 400 million people! The river is also home to many amazing creatures like dolphins and fish. That's why we must keep her clean through the Namami Gange mission!</p>
+                        
+                        <!-- Educational Cards in Chat -->
+                        <div class="mt-3 space-y-2">
+                            <div class="bg-white/20 rounded-lg p-3 border border-white/30">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <i class="fas fa-droplet text-white text-xs"></i>
+                                    <span class="text-xs font-medium">Fun Fact</span>
+                                </div>
+                                <p class="text-xs">Ganga water has natural purifying properties due to its unique composition!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <!-- @STATE: isTyping:boolean = false -->
+                <div class="flex items-start space-x-3 typing-indicator" style="display: none;" data-bind="isTyping">
+                    <!-- Thoughtful Indian elderly man -->
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40" 
+                         alt="Chacha Chaudhary thinking - contemplative elderly man" 
+                         class="w-10 h-10 rounded-full border-2 border-ganga-green flex-shrink-0" 
+                         data-mock-image="true" />
+                    <div class="bg-muted rounded-lg p-4">
+                        <div class="flex space-x-1">
+                            <div class="w-2 h-2 bg-muted-foreground rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="p-4 border-t border-border bg-muted/30">
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <!-- @MAP: quickActions.map(action => ( -->
+                    <button class="px-3 py-2 bg-card border border-border rounded-full text-sm hover:bg-muted transition-colors" 
+                            data-event="click:sendQuickMessage" 
+                            data-mock="true">
+                        💧 Why is Ganga polluted?
+                    </button>
+                    <button class="px-3 py-2 bg-card border border-border rounded-full text-sm hover:bg-muted transition-colors" 
+                            data-event="click:sendQuickMessage" 
+                            data-mock="true">
+                        🐟 Tell me about river animals
+                    </button>
+                    <button class="px-3 py-2 bg-card border border-border rounded-full text-sm hover:bg-muted transition-colors" 
+                            data-event="click:sendQuickMessage" 
+                            data-mock="true">
+                        ♻️ How can I help clean rivers?
+                    </button>
+                    <button class="px-3 py-2 bg-card border border-border rounded-full text-sm hover:bg-muted transition-colors" 
+                            data-event="click:sendQuickMessage" 
+                            data-mock="true">
+                        🌱 What is Namami Gange?
+                    </button>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="p-4 border-t border-border bg-card">
+                <div class="flex items-end space-x-3">
+                    <div class="flex-1">
+                        <div class="relative">
+                            <input type="text" 
+                                   placeholder="Ask Chacha about rivers, conservation, or environment... 🌊" 
+                                   class="w-full p-3 pr-12 border border-input rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent resize-none"
+                                   data-event="keypress:handleEnterKey"
+                                   data-implementation="Should validate input for child-safety and topic relevance"
+                                   data-mock="true" />
+                            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground" 
+                                    data-event="click:showEmojiPicker">
+                                <i class="fas fa-smile"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Content Filter Notice -->
+                        <p class="text-xs text-muted-foreground mt-2 flex items-center">
+                            <i class="fas fa-shield-alt mr-1 text-ganga-green"></i>
+                            Safe & Educational - Only environment and river conservation topics
+                        </p>
+                    </div>
+                    
+                    <button class="bg-primary hover:bg-primary/90 text-primary-foreground p-3 rounded-lg transition-colors disabled:opacity-50" 
+                            data-event="click:sendMessage"
+                            data-implementation="Should process message through Gemini LLM with content validation">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ChatInterface -->
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <!-- Mobile Menu Overlay -->
+    <!-- @STATE: showMobileMenu:boolean = false -->
+    <div class="lg:hidden fixed inset-0 bg-black/50 z-50" style="display: none;" data-bind="showMobileMenu">
+        <div class="absolute inset-y-0 left-0 w-80 bg-card transform transition-transform">
+            <!-- Mobile Sidebar Content -->
+            <div class="p-6 border-b border-border">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-ganga-blue to-ganga-green rounded-full flex items-center justify-center">
+                            <i class="fas fa-water text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-bold gradient-text">Namami Gange</h1>
+                            <p class="text-xs text-muted-foreground">गंगा संरक्षण मिशन</p>
+                        </div>
+                    </div>
+                    <button class="p-2 text-muted-foreground" data-event="click:closeMobileMenu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile menu content would mirror sidebar -->
+        </div>
+    </div>
+
+    <script>
+        // TODO: Implement Gemini LLM integration with content filtering
+        // TODO: Add session-based conversation memory
+        // TODO: Implement content validation and topic boundaries
+        // TODO: Add response monitoring for educational relevance
+        
+        (function() {
+            // Simulated chat functionality for demonstration
+            let isTyping = false;
+            
+            function showTypingIndicator() {
+                isTyping = true;
+                document.querySelector('.typing-indicator').style.display = 'flex';
+                // Scroll to bottom
+                const chatContainer = document.querySelector('.overflow-y-auto');
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            function hideTypingIndicator() {
+                isTyping = false;
+                document.querySelector('.typing-indicator').style.display = 'none';
+            }
+            
+            function simulateResponse() {
+                showTypingIndicator();
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    // TODO: Replace with actual Gemini LLM response
+                    console.log('Chacha Chaudhary would respond here with educational content about Ganga conservation');
+                }, 2000);
+            }
+            
+            // Input handling
+            document.addEventListener('keypress', function(e) {
+                if (e.target.matches('input[type="text"]') && e.key === 'Enter') {
+                    const message = e.target.value.trim();
+                    if (message) {
+                        // TODO: Validate message for child-safety and topic relevance
+                        // TODO: Send to Gemini LLM with Chacha Chaudhary persona prompts
+                        console.log('Sending message:', message);
+                        e.target.value = '';
+                        simulateResponse();
+                    }
+                }
+            });
+            
+            // Quick action buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('[data-event*="sendQuickMessage"]') || e.target.closest('[data-event*="sendQuickMessage"]')) {
+                    const button = e.target.matches('[data-event*="sendQuickMessage"]') ? e.target : e.target.closest('[data-event*="sendQuickMessage"]');
+                    const message = button.textContent.trim();
+                    console.log('Quick action:', message);
+                    simulateResponse();
+                }
+            });
+            
+            // Mobile menu toggle
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('[data-event*="toggleSidebar"]') || e.target.closest('[data-event*="toggleSidebar"]')) {
+                    const overlay = document.querySelector('[data-bind="showMobileMenu"]');
+                    overlay.style.display = overlay.style.display === 'none' ? 'block' : 'none';
+                }
+                
+                if (e.target.matches('[data-event*="closeMobileMenu"]') || e.target.closest('[data-event*="closeMobileMenu"]')) {
+                    document.querySelector('[data-bind="showMobileMenu"]').style.display = 'none';
+                }
+            });
+            
+            // Initialize chat with welcome animation
+            setTimeout(() => {
+                document.querySelector('.avatar-bounce').style.animation = 'bounce 2s infinite';
+            }, 1000);
+        })();
+    </script>
+</body>
+</html>
