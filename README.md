@@ -27,6 +27,28 @@ An educational chatbot focused on the Ganga river and environmental conservation
 4. **Access the application:**
    Open your browser to `http://localhost:5000`
 
+## Vercel Deployment
+
+This project is fully configured for Vercel deployment:
+
+1. **Connect your repository to Vercel**
+2. **Set environment variables in Vercel dashboard:**
+   - `OPENROUTER_API_KEY` - Your OpenRouter API key for Gemini AI
+3. **Deploy:**
+   - Vercel will automatically detect the configuration
+   - Build command: `vite build`
+   - Output directory: `dist/public`
+   - API routes are configured as serverless functions
+
+### Environment Variables for Vercel
+
+In your Vercel dashboard, add these environment variables:
+
+| Variable | Value | Description |
+|----------|-------|-------------|
+| `OPENROUTER_API_KEY` | `your_api_key_here` | Required for AI chat functionality |
+| `NODE_ENV` | `production` | Automatically set by Vercel |
+
 ## Features
 
 - Interactive chat with AI-powered environmental educator
